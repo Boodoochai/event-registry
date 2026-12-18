@@ -1,0 +1,30 @@
+{
+  "name": "se-2",
+  "version": "0.0.1",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "packages/*"
+    ]
+  },
+  "scripts": {
+    "start": "yarn workspace @se-2/nextjs dev",
+    "chain": "yarn workspace @se-2/hardhat chain",
+    "deploy": "yarn workspace @se-2/hardhat deploy",
+    "compile": "yarn workspace @se-2/hardhat compile",
+    "test": "yarn workspace @se-2/hardhat test && node --experimental-strip-types --test checks/registry.test.mjs checks/ledger.test.mjs",
+    "types": "yarn workspace @se-2/hardhat check-types && yarn workspace @se-2/nextjs check-types",
+    "build": "yarn workspace @se-2/nextjs build"
+  },
+  "packageManager": "yarn@4.18.1",
+  "devDependencies": {
+    "husky": "~9.1.7",
+    "lint-staged": "~16.4.0"
+  },
+  "resolutions": {
+    "@coinbase/cdp-sdk": "1.52.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
