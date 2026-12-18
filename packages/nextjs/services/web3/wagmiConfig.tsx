@@ -7,7 +7,7 @@ export const enabledChains = [hardhat] as const;
 export const wagmiConfig = createConfig({
   chains: enabledChains,
   connectors: wagmiConnectors(),
-  multiInjectedProviderDiscovery: false,
+  multiInjectedProviderDiscovery: true,
   ssr: true,
   transports: { [hardhat.id]: http("http://127.0.0.1:8545") },
 });
